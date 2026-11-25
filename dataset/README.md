@@ -4,16 +4,18 @@ Pares de pregunta en español y consulta GraphQL sobre los 9 conjuntos de datos.
 
 ## Archivos
 
+La carpeta contiene los siguientes archivos:
+
 | Archivo | Contenido |
 |---|---|
-| `train.jsonl`, `val.jsonl`, `test.jsonl` | Particiones de 8 conjuntos (70/15/15) |
+| `train.jsonl`, `val.jsonl`, `test.jsonl` | Particiones de 8 conjuntos (objetivo 70/15/15, resultado 68.0/15.3/16.6) |
 | `reservado.jsonl` | `ni93-8mm5` completo, como prueba secundaria con un esquema no visto |
 | `revision.csv` | Todas las preguntas, con columnas para la revisión humana |
-| `lexico.py` | Vocabulario en español de cada conjunto: nombres de filas, campos, medidas y forma de filtrar |
+| `lexico.py` | Vocabulario en español de cada conjunto, con nombres de filas, campos, medidas y forma de filtrar |
 | `construir.py` | Generación, validación y partición (ver "Reproducir") |
-| `trabajo/valores.json` | Valores reales consultados en el portal: años, valores frecuentes, medias |
+| `trabajo/valores.json` | Valores reales consultados en el portal, como años, valores frecuentes y medias |
 | `trabajo/candidatos.jsonl` | Todos los candidatos generados |
-| `trabajo/validados.jsonl` | Resultado de validar cada candidato: SoQL, filas, primeras filas de la respuesta y motivo de rechazo |
+| `trabajo/validados.jsonl` | Resultado de validar cada candidato, con SoQL, filas, primeras filas de la respuesta y motivo de rechazo |
 | `trabajo/estadisticas.json` | Recuentos por conjunto, partición y categoría |
 
 Cada línea de las particiones contiene:
@@ -28,6 +30,8 @@ Cada línea de las particiones contiene:
 
 ## Cifras
 
+La siguiente tabla muestra los pares por conjunto y partición:
+
 | Conjunto | train | val | test | reservado | Total |
 |---|---|---|---|---|---|
 | `gcq5-hvdx` | 119 | 22 | 25 | — | 166 |
@@ -41,34 +45,40 @@ Cada línea de las particiones contiene:
 | `ni93-8mm5` | — | — | — | 116 | 116 |
 | **Total** | **847** | **191** | **207** | **116** | **1.361** |
 
-- 1.397 candidatos, de los que 1.361 son válidos (97,4 %). No hubo errores de esquema ni de SoQL. Los 36 rechazos devolvieron resultados vacíos: 28 sumas nulas o cero, 5 conteos 0 y 3 promedios nulos.
-- 28 categorías de consulta, más 6 exclusivas de las 20 tripletas originales: conteos, sumas, promedios, mínimos y máximos, agrupaciones simples y dobles, top-N, filtros `in`, `neq`, `contains` y `startsWith`, rangos de años y fechas, `_or`, paginación, conteo distinto y evolución anual.
-- 1.142 consultas de agregación y 219 de filas. Media de 13,4 palabras por pregunta.
+Sobre estos pares se destacan los siguientes puntos:
+
+- 1.397 candidatos, de los que 1.361 son válidos (97.4%). No hubo errores de esquema ni de SoQL. Los 36 rechazos devolvieron resultados vacíos, en concreto 28 sumas nulas o cero, 5 conteos 0 y 3 promedios nulos.
+- 28 categorías de consulta, más 6 exclusivas de las 20 tripletas originales. Abarcan conteos, sumas, promedios, mínimos y máximos, agrupaciones simples y dobles, top-N, filtros `in`, `neq`, `contains` y `startsWith`, rangos de años y fechas, `_or`, paginación, conteo distinto y evolución anual.
+- 1.142 consultas de agregación y 219 de filas. Media de 13.4 palabras por pregunta.
 - Incluye las 20 tripletas validadas de `gcq5-hvdx` (`origen: "ejemplo"`).
 
 ## Método
 
-1. **Valores reales** (`explorar`). Para cada conjunto se consultan, a través de la capa:
-   - los años disponibles;
-   - los 30 valores más frecuentes de cada campo de filtro;
-   - la media y el máximo de cada medida;
-   - los meses con datos.
+El conjunto se construye en cuatro fases:
 
-   Así las preguntas usan valores que existen en el portal.
-2. **Plantillas** (`generar`):
+1. **Valores reales (`explorar`):** para cada conjunto se consultan, a través de la capa, los siguientes datos:
+   - Los años disponibles.
+   - Los 30 valores más frecuentes de cada campo de filtro.
+   - La media y el máximo de cada medida.
+   - Los meses con datos.
+
+   De este modo, las preguntas usan valores que existen en el portal.
+2. **Plantillas (`generar`):** la generación sigue estas reglas:
    - 28 plantillas, cada una con varias redacciones en español, se instancian con el léxico de `lexico.py` y con esos valores (semilla fija 20261101).
    - La consulta se escribe directamente en la forma canónica de `CONVENCIONES.md` §9.
    - Cada consulta GraphQL aparece una sola vez en el conjunto.
-3. **Validación** (`validar`):
-   - `graphql.validate` contra el esquema de la capa;
-   - ejecución completa en datos.gov.co (traducción, SODA3 y conversión);
-   - se descartan las consultas cuya respuesta no aporta información (conteo 0, suma o promedio nulos, sin filas).
-4. **Partición** (`particionar`):
-   - estratificada por conjunto y categoría, 70/15/15;
-   - como cada consulta es única, ninguna pregunta de prueba es una paráfrasis de una de entrenamiento;
+3. **Validación (`validar`):** cada candidato pasa por estos controles:
+   - `graphql.validate` contra el esquema de la capa.
+   - Ejecución completa en datos.gov.co (traducción, SODA3 y conversión).
+   - Se descartan las consultas cuya respuesta no aporta información (conteo 0, suma o promedio nulos, sin filas).
+4. **Partición (`particionar`):** la división cumple estas condiciones:
+   - Estratificada por conjunto y categoría, con objetivo 70/15/15, aunque el redondeo y el mínimo por categoría dejan un 68.0% en *train*, un 15.3% en *val* y un 16.6% en *test* (sobre 1.245 pares).
+   - Como cada consulta es única, ninguna pregunta de prueba es una paráfrasis de una de entrenamiento.
    - `ni93-8mm5` queda fuera del entrenamiento.
 
 ## Reproducir
+
+El conjunto se regenera con los siguientes comandos:
 
 ```bash
 pip install -r ../capa-graphql/requirements.txt     # credenciales en ../spike-soda3/.env
@@ -81,9 +91,11 @@ python3 construir.py particionar
 
 ## Limitaciones y pendientes
 
-- **Revisión humana pendiente.** Las redacciones de las plantillas se escribieron con ayuda de un LLM (Claude), y algunas preguntas suenan poco naturales ("¿cuánto suma bovinos vacunados…?", "promedio de concentración promedio"). Antes de entrenar, cada integrante revisa `revision.csv` (unas 680 filas cada uno) y corrige la pregunta cuando haga falta; la consulta GraphQL no se toca. Este uso de un LLM debe declararse en la memoria.
+Quedan por considerar los siguientes aspectos:
+
+- **Revisión humana pendiente.** Las redacciones de las plantillas se escribieron con ayuda de un LLM (Claude), y algunas preguntas suenan poco naturales ("¿cuánto suma bovinos vacunados…?", "promedio de concentración promedio"). Antes de entrenar, cada integrante revisa `revision.csv` (unas 680 filas cada uno) y corrige la pregunta cuando haga falta, sin modificar la consulta GraphQL. Este uso de un LLM debe declararse en la memoria.
 - **Una redacción por consulta.** No hay paráfrasis múltiples de la misma consulta. Si hace falta más variedad lingüística, se pueden añadir paráfrasis de las preguntas de entrenamiento, dejando val y test intactos.
-- **Agrupación por enum fusionado (corregido el 06/11/2026).** Al agrupar o contar valores distintos sobre una columna `enum` con variantes fusionadas (por ejemplo `diaDeDemandaMaxima`), la capa devolvía una fila por variante original (`SABADO` tres veces) y contaba las variantes. `traductor.py` agrupa y cuenta ahora por una expresión `case(...)` que reduce cada grupo a su primera variante. `python3 construir.py revalidar` volvió a ejecutar los 129 pares válidos cuya SoQL cambiaba (todos siguen siendo válidos) y `particionar` regeneró las particiones: ids, preguntas y consultas GraphQL no cambian; cambian la SoQL de 83 pares (56 train, 14 val, 13 test) y el número de filas de 38.
+- **Agrupación por enum fusionado.** Al agrupar o contar valores distintos sobre una columna `enum` con variantes fusionadas (por ejemplo `diaDeDemandaMaxima`), la capa devolvía una fila por variante original (`SABADO` tres veces) y contaba las variantes. `traductor.py` agrupa y cuenta ahora por una expresión `case(...)` que reduce cada grupo a su primera variante. `python3 construir.py revalidar` volvió a ejecutar los 129 pares válidos cuya SoQL cambiaba (todos siguen siendo válidos) y `particionar` regeneró las particiones. Los ids, las preguntas y las consultas GraphQL no cambian, mientras que dentro del conjunto final cambian la SoQL de 83 pares (56 *train*, 14 *val* y 13 *test*) y el número de filas de 38. Los otros 46 pares revalidados no forman parte de las particiones.
 - **`rtai-k9uh`.** No se generan preguntas de evolución anual del puntaje, porque los puntajes de 2021 y 2025 no son comparables.
 - **`gcq5-hvdx`.** Solo tiene la vigencia 2024, así que sus preguntas temporales son poco variadas.
-- **Datos vivos.** Las respuestas corresponden al portal el 01/11/2026. La caché de la capa (`~/.cache/tfm-graphql/soda.sqlite`) conserva esa instantánea para la evaluación.
+- **Datos vivos.** Las respuestas corresponden al portal el 01/11/2026, salvo las de los pares revalidados el 06/11/2026, y la caché de la capa (`~/.cache/tfm-graphql/soda.sqlite`) conserva esa instantánea para la evaluación.
