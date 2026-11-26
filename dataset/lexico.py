@@ -8,6 +8,8 @@ Para cada conjunto:
   fecha          campo de fecha para rangos de meses (opcional)
   mostrar        campos que se listan en las consultas de filas
   texto          campos String sobre los que tiene sentido 'contains'
+  etiquetas      frase de los campos de 'mostrar' que no son dims, medidas, tiempo ni fecha; las preguntas de
+                 filas nombran las columnas que piden (construir.py, con_columnas)
 
 Estilos de valor: title (Santa Rosalía), lower (arrendado), raw (PM2.5, «Bolsa Ordinaria»).
 El filtro usa {v} para el valor mostrado.
@@ -114,6 +116,7 @@ LEXICO = {
         "tiempo": {"campo": "anioServicio", "np": "año de servicio"},
         "fecha": None,
         "mostrar": ["departamento", "municipio", "localidad", "anioServicio", "mesServicio", "energiaActiva"],
+        "etiquetas": {"mesServicio": "mes de servicio"},
         "texto": ["localidad", "municipio"],
     },
     "rtai-k9uh": {
@@ -133,6 +136,7 @@ LEXICO = {
         "tiempo": {"campo": "vigencia", "np": "vigencia"},
         "fecha": None,
         "mostrar": ["entidad", "indice", "vigencia", "puntajeEntidad"],
+        "etiquetas": {"entidad": "entidad"},
         "texto": ["entidad"],
         "sin_evolucion": True,   # los puntajes 2021 y 2025 no son comparables
     },
@@ -157,6 +161,7 @@ LEXICO = {
         "tiempo": {"campo": "anio", "np": "año"},
         "fecha": None,
         "mostrar": ["estacion", "nombreDelMunicipio", "variable", "anio", "promedio"],
+        "etiquetas": {"estacion": "estación"},
         "texto": ["estacion"],
     },
     "nxt2-39c3": {
@@ -192,6 +197,7 @@ LEXICO = {
         "tiempo": {"campo": "fechaDeResolucionYear", "np": "año de la resolución"},
         "fecha": {"campo": "fechaDeInicio", "np": "fecha de inicio de vigencia"},
         "mostrar": ["mineral", "precio", "unidad", "fechaDeInicio", "fechaFin"],
+        "etiquetas": {"fechaFin": "fecha de fin de vigencia"},
         "texto": ["mineral"],
     },
 }

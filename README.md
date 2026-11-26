@@ -13,6 +13,8 @@ El código se organiza en las siguientes carpetas:
 | [`spike-soda3/`](spike-soda3/) | Prueba inicial de la API SODA3, selección de los 9 conjuntos y metadatos del catálogo | [`HALLAZGOS.md`](spike-soda3/HALLAZGOS.md), [`CANDIDATOS.md`](spike-soda3/CANDIDATOS.md) |
 | [`capa-graphql/`](capa-graphql/) | Capa GraphQL con perfilado de columnas, generación de esquemas, traducción a SoQL, caché, servidor HTTP con GraphiQL y pruebas | [`README.md`](capa-graphql/README.md), [`CONVENCIONES.md`](capa-graphql/CONVENCIONES.md) |
 | [`dataset/`](dataset/) | Conjunto de 1.361 pares de pregunta → GraphQL verificados por esquema y ejecución, con particiones train/val/test y un conjunto reservado | [`README.md`](dataset/README.md) |
+| [`evaluacion/`](evaluacion/) | Instrucción en español, línea base con Granite-8B-Code-Instruct, métricas técnicas y prueba de McNemar | [`README.md`](evaluacion/README.md) |
+| [`ajuste/`](ajuste/) | Ajuste QLoRA común de Qwen2.5-Coder-7B-Instruct y CodeLlama-7B-Instruct y predicciones de los modelos ajustados | [`README.md`](ajuste/README.md) |
 | [`medicion-latencia/`](medicion-latencia/) | Medición reproducible de la latencia de la capa con y sin caché | [`README.md`](medicion-latencia/README.md) |
 
 ## Puesta en marcha

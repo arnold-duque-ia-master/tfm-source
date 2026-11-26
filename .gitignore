@@ -22,3 +22,7 @@ capa-graphql/logs/
 .DS_Store
 .vscode/
 .idea/
+
+# Ajuste QLoRA: checkpoints y adaptadores (pesados; se publican aparte)
+ajuste/salidas/*/checkpoints/
+ajuste/salidas/*/adaptador/

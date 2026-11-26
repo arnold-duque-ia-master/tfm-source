@@ -72,6 +72,7 @@ Cualquier archivo de predicciones se evalúa de esta forma:
 ```bash
 python3 evaluar.py predicciones/granite-8b/test.jsonl         # usa ../spike-soda3/.env
 python3 evaluar.py predicciones/qwen-qlora/test.jsonl --offline   # solo desde la caché de la capa
+python3 evaluar.py predicciones/codellama-qlora/test.jsonl --solo-predichos   # prueba con --limite: solo los pares predichos
 ```
 
 La siguiente tabla describe las métricas calculadas:

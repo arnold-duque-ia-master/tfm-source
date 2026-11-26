@@ -1,0 +1,18 @@
+{
+  "modelo": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+  "max_seq_length": 2688,
+  "pares_usados": 16,
+  "tokens_por_par_prueba": 2637,
+  "tokens_por_par_train": 1894,
+  "pico_asignado_gb": 5.91,
+  "pico_reservado_gb": 6.31,
+  "vram_total_gb": 8.0,
+  "desborda_vram": false,
+  "s_por_par_largo": 3.66,
+  "horas_por_epoca_estimadas": 0.62,
+  "horas_totales_estimadas": 2.13,
+  "logits_to_keep": "logits_to_keep",
+  "gpu": "NVIDIA GeForce RTX 3070 Ti",
+  "fecha": "2026-11-26T15:19:53+00:00"
+}
