@@ -184,6 +184,8 @@ def main():
     ap.add_argument("--particion", help="test, val o reservado; por defecto, el nombre del archivo")
     ap.add_argument("--offline", action="store_true", help="responder solo desde la caché de la capa")
     ap.add_argument("--salida", type=Path, help="carpeta de salida; por defecto resultados/<modelo>")
+    ap.add_argument("--solo-predichos", action="store_true",
+                    help="evaluar solo los pares con predicción (pruebas con --limite); no usar en los resultados")
     args = ap.parse_args()
 
     sys.path.insert(0, str(CAPA))
@@ -194,7 +196,10 @@ def main():
     refs = leer(DATASET / f"{particion}.jsonl")
     preds = {p["id"]: p for p in leer(args.predicciones)}
     faltan = [r["id"] for r in refs if r["id"] not in preds]
-    if faltan:
+    if faltan and args.solo_predichos:
+        refs = [r for r in refs if r["id"] in preds]
+        print(f"prueba: se evalúan solo los {len(refs)} pares con predicción ({len(faltan)} omitidos)")
+    elif faltan:
         print(f"aviso: {len(faltan)} pares sin predicción (cuentan como fallos), p. ej. {faltan[:3]}")
     modelo = next(iter(preds.values()), {}).get("modelo") or args.predicciones.parent.name
     salida = args.salida or HERE / "resultados" / modelo
@@ -215,6 +220,7 @@ def main():
     resumen = {
         "modelo": modelo, "particion": particion, "predicciones": str(args.predicciones),
         "fecha": datetime.now(timezone.utc).isoformat(timespec="seconds"), "offline": args.offline,
+        "solo_predichos": args.solo_predichos,
         "referencias_fallidas": sum(1 for r in regs if r.get("referencia_fallida")),
         "errores": dict(Counter(r["error"].split(":")[0] for r in regs if r["error"])),
         "total": tasas(regs), "por_conjunto": por("dataset"), "por_categoria": por("categoria"),

@@ -49,7 +49,7 @@ Sobre estos pares se destacan los siguientes puntos:
 
 - 1.397 candidatos, de los que 1.361 son válidos (97.4%). No hubo errores de esquema ni de SoQL. Los 36 rechazos devolvieron resultados vacíos, en concreto 28 sumas nulas o cero, 5 conteos 0 y 3 promedios nulos.
 - 28 categorías de consulta, más 6 exclusivas de las 20 tripletas originales. Abarcan conteos, sumas, promedios, mínimos y máximos, agrupaciones simples y dobles, top-N, filtros `in`, `neq`, `contains` y `startsWith`, rangos de años y fechas, `_or`, paginación, conteo distinto y evolución anual.
-- 1.142 consultas de agregación y 219 de filas. Media de 13.4 palabras por pregunta.
+- 1.142 consultas de agregación y 219 de filas. Media de 14,7 palabras por pregunta (13,4 antes de nombrar las columnas de las consultas de filas, 26/11/2026).
 - Incluye las 20 tripletas validadas de `gcq5-hvdx` (`origen: "ejemplo"`).
 
 ## Método
@@ -86,8 +86,18 @@ python3 construir.py explorar
 python3 construir.py generar
 python3 construir.py validar       # reanudable; con la caché de la capa no vuelve a consultar el portal
 python3 construir.py revalidar     # tras un cambio del traductor: revalida los pares cuya SoQL cambia
-python3 construir.py particionar
+python3 construir.py particionar   # ya aplica con_columnas a las preguntas de filas
+python3 construir.py columnas      # aplica con_columnas a las particiones y a revision.csv sin volver a particionar
 ```
+
+## Columnas en las consultas de filas (26/11/2026)
+
+Las 219 consultas de filas devuelven unas columnas que elige la plantilla (campo `mostrar` de `lexico.py`), pero la pregunta no las nombraba ("Lista 5 precios base de minerales expresados en Lb."). En el piloto de CodeLlama, 18 de los 52 fallos del conjunto reservado y 7 de los 18 del test tenían el filtro correcto y solo cambiaban las columnas: el modelo solo las acierta si memorizó la plantilla. Desde el 26/11/2026, `con_columnas` añade a la pregunta las columnas de la referencia, con las frases de `lexico.py` (campo `etiquetas` para los que no son dimensiones, medidas ni fechas):
+
+- Afirmativas: "Lista 5 precios base de minerales expresados en Lb: mineral, precio base, fecha de inicio de vigencia y fecha de fin de vigencia."
+- Interrogativas: "¿Cuáles son los 10 precios base de minerales con mayor precio base? Indica mineral, unidad, fecha de inicio de vigencia y precio base."
+
+Cambian 216 preguntas (130 *train*, 28 *val*, 33 *test* y 25 reservado). Las 3 tripletas originales de filas que ya nombraban las columnas se dejan igual. Los ids, las consultas, la SoQL y las particiones no cambian. En la revisión humana, la lista de columnas puede redactarse de forma más natural siempre que nombre las mismas columnas.
 
 ## Limitaciones y pendientes
 

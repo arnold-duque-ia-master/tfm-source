@@ -1,0 +1,9 @@
+# Ajuste QLoRA e inferencia de Qwen2.5-Coder-7B-Instruct y CodeLlama-7B-Instruct (desktop con CUDA)
+torch>=2.1
+transformers>=4.45
+peft>=0.12
+accelerate>=0.33
+huggingface_hub>=0.23
+packaging
+sentencepiece          # tokenizador de CodeLlama
+bitsandbytes>=0.43; sys_platform == "linux" or sys_platform == "win32"   # 4 bits, solo con CUDA

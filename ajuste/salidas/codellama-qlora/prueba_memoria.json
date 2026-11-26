@@ -1,0 +1,18 @@
+{
+  "modelo": "codellama/CodeLlama-7b-Instruct-hf",
+  "revision": "22cb240e0292b0b5ab4c17ccd97aa3a2f799cbed",
+  "max_seq_length": 3136,
+  "pares_usados": 16,
+  "tokens_por_par_prueba": 3049,
+  "tokens_por_par_train": 2235,
+  "pico_asignado_gb": 5.35,
+  "pico_reservado_gb": 5.93,
+  "vram_total_gb": 8.0,
+  "desborda_vram": false,
+  "s_por_par_largo": 4.4,
+  "horas_por_epoca_estimadas": 0.76,
+  "horas_totales_estimadas": 2.62,
+  "logits_to_keep": "logits_to_keep",
+  "gpu": "NVIDIA GeForce RTX 3070 Ti",
+  "fecha": "2026-11-26T15:23:02+00:00"
+}

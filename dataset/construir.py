@@ -5,6 +5,7 @@ Fases (se ejecutan en orden; cada una guarda su salida en dataset/trabajo/):
   python3 construir.py generar    instancia las plantillas con el léxico y los valores → candidatos.jsonl
   python3 construir.py validar    valida cada candidato contra el esquema y lo ejecuta en datos.gov.co → validados.jsonl
   python3 construir.py particionar  70/15/15 por consulta en 8 conjuntos; ni93-8mm5 reservado → train/val/test/reservado.jsonl
+  python3 construir.py columnas   aplica con_columnas a las particiones y a revision.csv sin volver a particionar
 
 Requisitos: los de capa-graphql/requirements.txt y credenciales en spike-soda3/.env.
 La caché SQLite de la capa hace que repetir la validación no vuelva a consultar el portal.
@@ -13,6 +14,7 @@ from __future__ import annotations
 
 import json
 import random
+import re
 import sys
 import time
 from collections import Counter, defaultdict
@@ -710,6 +712,87 @@ def revalidar():
 RESERVADO = "ni93-8mm5"
 
 
+# ----------------------------------------------------------------------------- columnas de las consultas de filas
+
+def etiqueta(ds: str, campo: str) -> str:
+    lx = LEXICO[ds]
+    for fuente in (lx.get("etiquetas", {}), lx["dims"], lx["medidas"]):
+        if campo in fuente:
+            v = fuente[campo]
+            return v if isinstance(v, str) else v["np"]
+    for clave in ("tiempo", "fecha"):
+        if lx.get(clave) and lx[clave]["campo"] == campo:
+            return lx[clave]["np"]
+    raise KeyError(f"{ds}: falta la etiqueta del campo {campo} en lexico.py")
+
+
+def enumerar(xs: list[str]) -> str:
+    if len(xs) == 1:
+        return xs[0]
+    ultimo = xs[-1]
+    y = "e" if re.match(r"(?i)(h?[ií](?!e))", ultimo) else "y"   # "e" ante sonido /i/ (índice, IRCA)
+    return f"{', '.join(xs[:-1])} {y} {ultimo}"
+
+
+def con_columnas(e: dict) -> str:
+    """Pregunta de una consulta de filas con las columnas que devuelve la referencia.
+
+    Sin ellas, la pregunta no dice qué columnas pedir y la exactitud de ejecución solo se acierta si el
+    modelo memorizó la elección de la plantilla (análisis del piloto, 26/11/2026). La consulta no cambia.
+    Las preguntas de agregación, las que ya nombran las columnas y las tripletas originales que las
+    nombran ("con …") se dejan igual. Es idempotente."""
+    q, preg = e["graphql"], e["pregunta"].strip()
+    raiz = re.match(r"^\{\s*(\w+)", q).group(1)
+    if raiz.endswith("Aggregate"):
+        return preg
+    if e.get("origen") != "plantilla" and " con " in preg:
+        return preg
+    campos = re.search(r"\{([^{}]*)\}\s*\}\s*$", q).group(1).split()
+    lista = enumerar([etiqueta(e["dataset"], c) for c in campos])
+    if preg.endswith(lista + "."):
+        return preg
+    if preg.endswith("?"):
+        return f"{preg} Indica {lista}."
+    return f"{preg.rstrip('.')}: {lista}."
+
+
+def _csv_alineado(filas: list[list[str]]) -> str:
+    """Mismo formato que revision.csv: celdas con comillas si hace falta, alineadas con espacios."""
+    def celda(x):
+        x = "" if x is None else str(x)
+        return '"' + x.replace('"', '""') + '"' if any(ch in x for ch in ',"\n') else x
+    ser = [[celda(x) for x in f] for f in filas]
+    anchos = [max(len(f[i]) for f in ser) for i in range(len(ser[0]))]
+    return "".join(", ".join(c.ljust(anchos[i]) for i, c in enumerate(f)).rstrip() + "\n" for f in ser)
+
+
+def columnas():
+    """Aplica con_columnas a las cuatro particiones y a revision.csv (solo cambia la pregunta)."""
+    import csv
+    nuevas, cambios = {}, Counter()
+    for part in ("train", "val", "test", "reservado"):
+        p = HERE / f"{part}.jsonl"
+        es = [json.loads(l) for l in p.read_text(encoding="utf8").splitlines() if l.strip()]
+        for e in es:
+            n = con_columnas(e)
+            if n != e["pregunta"]:
+                cambios[part] += 1
+                e["pregunta"] = n
+            nuevas[e["id"]] = e["pregunta"]
+        p.write_text("".join(json.dumps(e, ensure_ascii=False) + "\n" for e in es), encoding="utf8")
+    rp = HERE / "revision.csv"
+    filas = [[c.strip() for c in f] for f in csv.reader(rp.read_text(encoding="utf-8-sig").splitlines(),
+                                                         skipinitialspace=True)]
+    cab = filas[0]
+    ip, iid = cab.index("pregunta"), cab.index("id")
+    if any(f[cab.index("revisado (si/no)")] for f in filas[1:]):
+        raise SystemExit("revision.csv ya tiene filas revisadas: actualizar a mano para no perder la revisión")
+    for f in filas[1:]:
+        f[ip] = nuevas[f[iid]]
+    rp.write_text(_csv_alineado(filas), encoding="utf-8-sig")
+    print("preguntas cambiadas:", dict(cambios), "total", sum(cambios.values()))
+
+
 def particionar():
     ultimo = {}
     for l in (TRABAJO / "validados.jsonl").read_text(encoding="utf8").splitlines():
@@ -752,7 +835,7 @@ def particionar():
                 n += 1
                 fh.write(json.dumps({
                     "id": f"{part}-{k:04d}",
-                    "dataset": e["dataset"], "categoria": e["categoria"], "pregunta": e["pregunta"],
+                    "dataset": e["dataset"], "categoria": e["categoria"], "pregunta": con_columnas(e),
                     "graphql": e["graphql"], "soql": e["soql"], "filas": e["filas"], "origen": e["origen"],
                     "revision": "pendiente"}, ensure_ascii=False) + "\n")
         print(part, len(es))
@@ -761,4 +844,4 @@ def particionar():
 
 if __name__ == "__main__":
     {"explorar": explorar, "generar": generar, "validar": validar, "revalidar": revalidar,
-     "particionar": particionar}[sys.argv[1]]()
+     "particionar": particionar, "columnas": columnas}[sys.argv[1]]()
