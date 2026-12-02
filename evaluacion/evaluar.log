@@ -1,0 +1,11 @@
+INICIO 2026-11-29 23:18:15.37 args=predicciones\granite-8b\test.jsonl 
+25/207
+50/207
+75/207
+100/207
+125/207
+150/207
+175/207
+200/207
+granite-8b / test: n=207  valida_sintaxis=93.2%  valida_esquema=41.5%  coincidencia_exacta=12.1%  coincidencia_estructural=14.0%  exactitud_ejecucion=17.9%
+FIN codigo 0 2026-11-29 23:18:44.07 

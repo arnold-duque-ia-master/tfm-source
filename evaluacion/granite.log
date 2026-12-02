@@ -1,0 +1,29 @@
+INICIO 2026-11-29 23:08:42.46 args=--particion test 
+C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe
+3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]
+2.14.1+cu126 True NVIDIA GeForce RTX 3070 Ti
+W1129 23:08:48.232000 5132 site-packages\torch\utils\flop_counter.py:113] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/578 [00:00<?, ?it/s]Loading weights:   0%|          | 1/578 [00:00<01:45,  5.49it/s]Loading weights:   1%|          | 6/578 [00:00<00:25, 22.76it/s]Loading weights:   3%|▎         | 20/578 [00:00<00:09, 58.30it/s]Loading weights:   5%|▌         | 29/578 [00:00<00:08, 66.74it/s]Loading weights:   7%|▋         | 38/578 [00:00<00:07, 70.22it/s]Loading weights:   9%|▉         | 52/578 [00:00<00:06, 81.49it/s]Loading weights:  11%|█         | 61/578 [00:00<00:06, 81.96it/s]Loading weights:  12%|█▏        | 70/578 [00:01<00:06, 80.16it/s]Loading weights:  15%|█▍        | 84/578 [00:01<00:05, 87.86it/s]Loading weights:  16%|█▌        | 93/578 [00:01<00:05, 84.52it/s]Loading weights:  18%|█▊        | 102/578 [00:01<00:05, 82.13it/s]Loading weights:  20%|██        | 116/578 [00:01<00:05, 89.27it/s]Loading weights:  22%|██▏       | 125/578 [00:01<00:05, 86.12it/s]Loading weights:  23%|██▎       | 134/578 [00:01<00:05, 83.28it/s]Loading weights:  26%|██▌       | 148/578 [00:01<00:04, 89.53it/s]Loading weights:  27%|██▋       | 157/578 [00:02<00:04, 85.41it/s]Loading weights:  29%|██▊       | 166/578 [00:02<00:04, 82.62it/s]Loading weights:  31%|███       | 180/578 [00:02<00:04, 89.42it/s]Loading weights:  33%|███▎      | 189/578 [00:02<00:04, 86.10it/s]Loading weights:  34%|███▍      | 198/578 [00:02<00:04, 83.15it/s]Loading weights:  37%|███▋      | 212/578 [00:02<00:04, 89.33it/s]Loading weights:  38%|███▊      | 221/578 [00:02<00:04, 86.52it/s]Loading weights:  40%|███▉      | 230/578 [00:02<00:04, 84.55it/s]Loading weights:  42%|████▏     | 244/578 [00:03<00:03, 89.53it/s]Loading weights:  44%|████▍     | 253/578 [00:03<00:03, 85.34it/s]Loading weights:  45%|████▌     | 262/578 [00:03<00:03, 83.68it/s]Loading weights:  48%|████▊     | 276/578 [00:03<00:03, 89.64it/s]Loading weights:  49%|████▉     | 285/578 [00:03<00:03, 84.52it/s]Loading weights:  51%|█████     | 294/578 [00:03<00:03, 82.85it/s]Loading weights:  53%|█████▎    | 308/578 [00:03<00:03, 89.17it/s]Loading weights:  55%|█████▍    | 317/578 [00:03<00:03, 86.38it/s]Loading weights:  56%|█████▋    | 326/578 [00:03<00:03, 82.39it/s]Loading weights:  59%|█████▉    | 340/578 [00:04<00:02, 89.36it/s]Loading weights:  60%|██████    | 349/578 [00:04<00:02, 85.52it/s]Loading weights:  62%|██████▏   | 358/578 [00:04<00:02, 82.81it/s]Loading weights:  64%|██████▍   | 372/578 [00:04<00:02, 89.30it/s]Loading weights:  66%|██████▌   | 381/578 [00:04<00:02, 85.91it/s]Loading weights:  67%|██████▋   | 390/578 [00:04<00:02, 84.37it/s]Loading weights:  70%|██████▉   | 404/578 [00:04<00:01, 89.99it/s]Loading weights:  71%|███████▏  | 413/578 [00:04<00:01, 86.85it/s]Loading weights:  73%|███████▎  | 422/578 [00:05<00:01, 84.66it/s]Loading weights:  75%|███████▌  | 436/578 [00:05<00:01, 90.91it/s]Loading weights:  77%|███████▋  | 445/578 [00:05<00:01, 88.17it/s]Loading weights:  79%|███████▊  | 454/578 [00:05<00:01, 85.97it/s]Loading weights:  81%|████████  | 468/578 [00:05<00:01, 91.46it/s]Loading weights:  83%|████████▎ | 478/578 [00:05<00:01, 90.82it/s]Loading weights:  84%|████████▍ | 488/578 [00:05<00:01, 79.93it/s]Loading weights:  87%|████████▋ | 502/578 [00:05<00:00, 88.43it/s]Loading weights:  89%|████████▉ | 516/578 [00:06<00:00, 92.39it/s]Loading weights:  91%|█████████ | 526/578 [00:06<00:00, 90.32it/s]Loading weights:  93%|█████████▎| 536/578 [00:06<00:00, 80.07it/s]Loading weights:  95%|█████████▌| 550/578 [00:06<00:00, 86.21it/s]Loading weights:  98%|█████████▊| 564/578 [00:06<00:00, 88.92it/s]Loading weights:  99%|█████████▉| 573/578 [00:06<00:00, 84.79it/s]Loading weights: 100%|██████████| 578/578 [00:06<00:00, 84.40it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer GPT2Tokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+10/207
+20/207
+30/207
+40/207
+50/207
+60/207
+70/207
+80/207
+90/207
+100/207
+110/207
+120/207
+130/207
+140/207
+150/207
+160/207
+170/207
+180/207
+190/207
+200/207
+207 predicciones en C:\Users\Administrator\Proton Drive\arnold.duque\My files\repos\tfm-source\evaluacion\predicciones\granite-8b\test.jsonl
+FIN codigo 0 2026-11-29 23:17:01.61 

@@ -5,7 +5,8 @@ Fases (se ejecutan en orden; cada una guarda su salida en dataset/trabajo/):
   python3 construir.py generar    instancia las plantillas con el léxico y los valores → candidatos.jsonl
   python3 construir.py validar    valida cada candidato contra el esquema y lo ejecuta en datos.gov.co → validados.jsonl
   python3 construir.py particionar  70/15/15 por consulta en 8 conjuntos; ni93-8mm5 reservado → train/val/test/reservado.jsonl
-  python3 construir.py columnas   aplica con_columnas a las particiones y a revision.csv sin volver a particionar
+  python3 construir.py columnas   aplica con_columnas a las particiones sin volver a particionar (no toca las preguntas verificadas)
+  python3 construir.py verificadas  copia a las particiones las preguntas de preguntas_verificadas.csv (revisión humana, 29/11/2026)
 
 Requisitos: los de capa-graphql/requirements.txt y credenciales en spike-soda3/.env.
 La caché SQLite de la capa hace que repetir la validación no vuelva a consultar el portal.
@@ -756,8 +757,52 @@ def con_columnas(e: dict) -> str:
     return f"{preg.rstrip('.')}: {lista}."
 
 
+VERIFICADAS = HERE / "preguntas_verificadas.csv"
+
+
+def cargar_verificadas() -> dict[str, str]:
+    """Pregunta revisada por el equipo, por consulta GraphQL (cada consulta del conjunto es única).
+    Vacío si todavía no existe preguntas_verificadas.csv."""
+    import csv
+    if not VERIFICADAS.exists():
+        return {}
+    with open(VERIFICADAS, encoding="utf-8-sig", newline="") as f:
+        return {r["graphql"].strip(): r["pregunta"].strip() for r in csv.DictReader(f)}
+
+
+def verificadas():
+    """Copia a las cuatro particiones la pregunta de preguntas_verificadas.csv y marca revision="verificada".
+    Solo cambia la pregunta: comprueba que el id, la partición, el conjunto, la categoría y la consulta coinciden."""
+    import csv
+    with open(VERIFICADAS, encoding="utf-8-sig", newline="") as f:
+        filas = {r["id"]: r for r in csv.DictReader(f)}
+    cambios, vistos = Counter(), set()
+    for part in ("train", "val", "test", "reservado"):
+        p = HERE / f"{part}.jsonl"
+        es = [json.loads(l) for l in p.read_text(encoding="utf8").splitlines() if l.strip()]
+        for e in es:
+            r = filas.get(e["id"])
+            if r is None:
+                raise SystemExit(f"{e['id']} no está en {VERIFICADAS.name}")
+            for campo, valor in (("particion", part), ("dataset", e["dataset"]),
+                                 ("categoria", e["categoria"]), ("graphql", e["graphql"])):
+                if r[campo].strip() != valor:
+                    raise SystemExit(f"{e['id']}: '{campo}' no coincide con la partición")
+            n = r["pregunta"].strip()
+            if n != e["pregunta"]:
+                cambios[part] += 1
+                e["pregunta"] = n
+            e["revision"] = "verificada"
+            vistos.add(e["id"])
+        p.write_text("".join(json.dumps(e, ensure_ascii=False) + "\n" for e in es), encoding="utf8")
+    sobran = set(filas) - vistos
+    if sobran:
+        raise SystemExit(f"{len(sobran)} ids del CSV no están en las particiones, p. ej. {sorted(sobran)[:3]}")
+    print("preguntas cambiadas:", dict(cambios), "total", sum(cambios.values()), "| verificadas:", len(vistos))
+
+
 def _csv_alineado(filas: list[list[str]]) -> str:
-    """Mismo formato que revision.csv: celdas con comillas si hace falta, alineadas con espacios."""
+    """Formato del antiguo revision.csv: celdas con comillas si hace falta, alineadas con espacios."""
     def celda(x):
         x = "" if x is None else str(x)
         return '"' + x.replace('"', '""') + '"' if any(ch in x for ch in ',"\n') else x
@@ -767,29 +812,20 @@ def _csv_alineado(filas: list[list[str]]) -> str:
 
 
 def columnas():
-    """Aplica con_columnas a las cuatro particiones y a revision.csv (solo cambia la pregunta)."""
-    import csv
-    nuevas, cambios = {}, Counter()
+    """Aplica con_columnas a las cuatro particiones (solo cambia la pregunta). Las preguntas verificadas
+    no se tocan: en la revisión la lista de columnas pudo redactarse de otra forma."""
+    cambios = Counter()
     for part in ("train", "val", "test", "reservado"):
         p = HERE / f"{part}.jsonl"
         es = [json.loads(l) for l in p.read_text(encoding="utf8").splitlines() if l.strip()]
         for e in es:
+            if e.get("revision") == "verificada":
+                continue
             n = con_columnas(e)
             if n != e["pregunta"]:
                 cambios[part] += 1
                 e["pregunta"] = n
-            nuevas[e["id"]] = e["pregunta"]
         p.write_text("".join(json.dumps(e, ensure_ascii=False) + "\n" for e in es), encoding="utf8")
-    rp = HERE / "revision.csv"
-    filas = [[c.strip() for c in f] for f in csv.reader(rp.read_text(encoding="utf-8-sig").splitlines(),
-                                                         skipinitialspace=True)]
-    cab = filas[0]
-    ip, iid = cab.index("pregunta"), cab.index("id")
-    if any(f[cab.index("revisado (si/no)")] for f in filas[1:]):
-        raise SystemExit("revision.csv ya tiene filas revisadas: actualizar a mano para no perder la revisión")
-    for f in filas[1:]:
-        f[ip] = nuevas[f[iid]]
-    rp.write_text(_csv_alineado(filas), encoding="utf-8-sig")
     print("preguntas cambiadas:", dict(cambios), "total", sum(cambios.values()))
 
 
@@ -827,6 +863,7 @@ def particionar():
             for k, e in enumerate(xs):
                 e["particion"] = "test" if k < nt else ("val" if k < nt + nv else "train")
                 sal[e["particion"]].append(e)
+    ver = cargar_verificadas()     # si ya hubo revisión humana, regenerar conserva sus preguntas
     n = 0
     for part in ("train", "val", "test", "reservado"):
         es = sal[part]
@@ -835,13 +872,13 @@ def particionar():
                 n += 1
                 fh.write(json.dumps({
                     "id": f"{part}-{k:04d}",
-                    "dataset": e["dataset"], "categoria": e["categoria"], "pregunta": con_columnas(e),
+                    "dataset": e["dataset"], "categoria": e["categoria"], "pregunta": ver.get(e["graphql"], con_columnas(e)),
                     "graphql": e["graphql"], "soql": e["soql"], "filas": e["filas"], "origen": e["origen"],
-                    "revision": "pendiente"}, ensure_ascii=False) + "\n")
+                    "revision": "verificada" if e["graphql"] in ver else "pendiente"}, ensure_ascii=False) + "\n")
         print(part, len(es))
     print("total", n)
 
 
 if __name__ == "__main__":
     {"explorar": explorar, "generar": generar, "validar": validar, "revalidar": revalidar,
-     "particionar": particionar, "columnas": columnas}[sys.argv[1]]()
+     "particionar": particionar, "columnas": columnas, "verificadas": verificadas}[sys.argv[1]]()

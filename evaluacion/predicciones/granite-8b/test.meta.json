@@ -1,0 +1,30 @@
+{
+  "modelo": "ibm-granite/granite-8b-code-instruct-4k",
+  "revision": "b996987fb31d62d4cb4a19adad1f06ee8a3d6109",
+  "entrenamiento_adicional": false,
+  "metodo": "un ejemplo en contexto del mismo conjunto de datos (semilla fija), decodificación voraz",
+  "semilla_ejemplo": 20261108,
+  "ejemplos": {
+    "3ebi-d83g": "train-0042",
+    "8yi9-t44c": "train-0175",
+    "gcq5-hvdx": "train-0260",
+    "h2yr-zfb2": "train-0465",
+    "kekd-7v7h": "train-0504",
+    "nxt2-39c3": "train-0621",
+    "rtai-k9uh": "train-0661",
+    "uejq-wxrr": "train-0800"
+  },
+  "tipos_comunes": true,
+  "instruccion_sistema": "Eres un asistente que traduce preguntas en español a consultas GraphQL sobre conjuntos de datos abiertos de datos.gov.co. Recibes el esquema GraphQL del conjunto de datos y una pregunta. Responde únicamente con la consulta GraphQL, en una sola línea, sin explicaciones ni bloques de código. Usa solo los campos, filtros y valores que aparecen en el esquema. Las consultas son de solo lectura y no llevan alias, variables ni fragmentos.",
+  "particion": "test",
+  "pares_evaluados": 207,
+  "cuantizacion": "4bit",
+  "dispositivo": "cuda",
+  "max_nuevos": 256,
+  "ventana": 4096,
+  "s_total": 485,
+  "transformers": "5.24.1",
+  "torch": "2.14.1+cu126",
+  "python": "3.12.10",
+  "fecha": "2026-11-30T04:17:00+00:00"
+}

@@ -1,7 +1,7 @@
-"""Ejecuta las consultas GraphQL de revision.csv y guarda la SoQL y las filas devueltas.
+"""Ejecuta las consultas GraphQL de preguntas_verificadas.csv y guarda la SoQL y las filas devueltas.
 
-Toma de revision.csv solo el id de cada fila; la pregunta y la consulta GraphQL se leen de
-train/val/test/reservado.jsonl, que son la fuente fiable (revision.csv puede tener la columna
+Toma de preguntas_verificadas.csv solo el id de cada fila; la pregunta y la consulta GraphQL se leen de
+train/val/test/reservado.jsonl, que son la fuente fiable (el CSV puede tener la columna
 graphql partida por comas si se guardó desde Excel).
 
 Uso (desde la carpeta dataset/):
@@ -39,7 +39,7 @@ def cargar_pares() -> dict[str, dict]:
 
 
 def ids_revision() -> list[str]:
-    with open(HERE / "revision.csv", encoding="utf-8-sig", newline="") as f:
+    with open(HERE / "preguntas_verificadas.csv", encoding="utf-8-sig", newline="") as f:
         filas = list(csv.reader(f))
     return [r[0].strip() for r in filas[1:] if r and r[0].strip()]
 

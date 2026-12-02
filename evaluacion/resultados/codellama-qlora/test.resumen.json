@@ -2,13 +2,11 @@
   "modelo": "codellama-qlora",
   "particion": "test",
   "predicciones": "predicciones\\codellama-qlora\\test.jsonl",
-  "fecha": "2026-11-26T19:27:23+00:00",
+  "fecha": "2026-11-30T07:00:31+00:00",
   "offline": false,
   "solo_predichos": false,
   "referencias_fallidas": 0,
-  "errores": {
-    "esquema": 1
-  },
+  "errores": {},
   "total": {
     "n": 207,
     "valida_sintaxis": {
@@ -16,25 +14,25 @@
       "tasa": 1.0
     },
     "valida_esquema": {
-      "aciertos": 206,
-      "tasa": 0.9952
+      "aciertos": 207,
+      "tasa": 1.0
     },
     "coincidencia_exacta": {
-      "aciertos": 183,
-      "tasa": 0.8841
+      "aciertos": 194,
+      "tasa": 0.9372
     },
     "coincidencia_estructural": {
-      "aciertos": 189,
-      "tasa": 0.913
+      "aciertos": 198,
+      "tasa": 0.9565
     },
     "exactitud_ejecucion": {
-      "aciertos": 189,
-      "tasa": 0.913
+      "aciertos": 201,
+      "tasa": 0.971
     },
     "ms_inferencia": {
-      "mediana": 3156.5,
-      "media": 3193.0,
-      "max": 5368.7
+      "mediana": 3019.1,
+      "media": 3099.8,
+      "max": 5094.5
     }
   },
   "por_conjunto": {
@@ -49,21 +47,21 @@
         "tasa": 1.0
       },
       "coincidencia_exacta": {
-        "aciertos": 25,
-        "tasa": 0.8621
+        "aciertos": 27,
+        "tasa": 0.931
       },
       "coincidencia_estructural": {
-        "aciertos": 26,
-        "tasa": 0.8966
+        "aciertos": 27,
+        "tasa": 0.931
       },
       "exactitud_ejecucion": {
-        "aciertos": 28,
-        "tasa": 0.9655
+        "aciertos": 29,
+        "tasa": 1.0
       },
       "ms_inferencia": {
-        "mediana": 3109.0,
-        "media": 3278.6,
-        "max": 5368.7
+        "mediana": 3040.4,
+        "media": 3214.2,
+        "max": 5035.9
       }
     },
     "8yi9-t44c": {
@@ -89,9 +87,9 @@
         "tasa": 0.96
       },
       "ms_inferencia": {
-        "mediana": 2725.2,
-        "media": 2681.5,
-        "max": 3989.5
+        "mediana": 2639.7,
+        "media": 2578.9,
+        "max": 3683.7
       }
     },
     "gcq5-hvdx": {
@@ -101,8 +99,8 @@
         "tasa": 1.0
       },
       "valida_esquema": {
-        "aciertos": 24,
-        "tasa": 0.96
+        "aciertos": 25,
+        "tasa": 1.0
       },
       "coincidencia_exacta": {
         "aciertos": 22,
@@ -113,13 +111,13 @@
         "tasa": 0.88
       },
       "exactitud_ejecucion": {
-        "aciertos": 23,
-        "tasa": 0.92
+        "aciertos": 24,
+        "tasa": 0.96
       },
       "ms_inferencia": {
-        "mediana": 3067.0,
-        "media": 3179.6,
-        "max": 4644.8
+        "mediana": 3131.0,
+        "media": 3097.3,
+        "max": 4519.5
       }
     },
     "h2yr-zfb2": {
@@ -133,21 +131,21 @@
         "tasa": 1.0
       },
       "coincidencia_exacta": {
-        "aciertos": 24,
-        "tasa": 0.8571
+        "aciertos": 27,
+        "tasa": 0.9643
       },
       "coincidencia_estructural": {
-        "aciertos": 24,
-        "tasa": 0.8571
+        "aciertos": 27,
+        "tasa": 0.9643
       },
       "exactitud_ejecucion": {
-        "aciertos": 25,
-        "tasa": 0.8929
+        "aciertos": 28,
+        "tasa": 1.0
       },
       "ms_inferencia": {
-        "mediana": 3421.95,
-        "media": 3414.1,
-        "max": 5016.2
+        "mediana": 3479.8,
+        "media": 3312.7,
+        "max": 4672.6
       }
     },
     "kekd-7v7h": {
@@ -169,13 +167,13 @@
         "tasa": 0.9615
       },
       "exactitud_ejecucion": {
-        "aciertos": 23,
-        "tasa": 0.8846
+        "aciertos": 24,
+        "tasa": 0.9231
       },
       "ms_inferencia": {
-        "mediana": 3401.1,
-        "media": 3348.8,
-        "max": 4327.1
+        "mediana": 3073.05,
+        "media": 3130.9,
+        "max": 4085.5
       }
     },
     "nxt2-39c3": {
@@ -189,21 +187,21 @@
         "tasa": 1.0
       },
       "coincidencia_exacta": {
-        "aciertos": 23,
-        "tasa": 0.9583
+        "aciertos": 24,
+        "tasa": 1.0
       },
       "coincidencia_estructural": {
-        "aciertos": 23,
-        "tasa": 0.9583
+        "aciertos": 24,
+        "tasa": 1.0
       },
       "exactitud_ejecucion": {
-        "aciertos": 23,
-        "tasa": 0.9583
+        "aciertos": 24,
+        "tasa": 1.0
       },
       "ms_inferencia": {
-        "mediana": 3295.8,
-        "media": 3216.9,
-        "max": 4354.4
+        "mediana": 2948.3999999999996,
+        "media": 3074.1,
+        "max": 4326.8
       }
     },
     "rtai-k9uh": {
@@ -217,21 +215,21 @@
         "tasa": 1.0
       },
       "coincidencia_exacta": {
-        "aciertos": 16,
-        "tasa": 0.8
+        "aciertos": 19,
+        "tasa": 0.95
       },
       "coincidencia_estructural": {
-        "aciertos": 18,
-        "tasa": 0.9
+        "aciertos": 20,
+        "tasa": 1.0
       },
       "exactitud_ejecucion": {
-        "aciertos": 16,
-        "tasa": 0.8
+        "aciertos": 19,
+        "tasa": 0.95
       },
       "ms_inferencia": {
-        "mediana": 2970.15,
-        "media": 3026.6,
-        "max": 4460.6
+        "mediana": 2863.95,
+        "media": 2943.7,
+        "max": 3811.0
       }
     },
     "uejq-wxrr": {
@@ -245,21 +243,21 @@
         "tasa": 1.0
       },
       "coincidencia_exacta": {
-        "aciertos": 26,
-        "tasa": 0.8667
+        "aciertos": 28,
+        "tasa": 0.9333
       },
       "coincidencia_estructural": {
-        "aciertos": 27,
-        "tasa": 0.9
+        "aciertos": 29,
+        "tasa": 0.9667
       },
       "exactitud_ejecucion": {
-        "aciertos": 27,
-        "tasa": 0.9
+        "aciertos": 29,
+        "tasa": 0.9667
       },
       "ms_inferencia": {
-        "mediana": 3268.55,
-        "media": 3297.8,
-        "max": 4203.1
+        "mediana": 3204.8,
+        "media": 3324.6,
+        "max": 5094.5
       }
     }
   },
@@ -287,9 +285,9 @@
         "tasa": 1.0
       },
       "ms_inferencia": {
-        "mediana": 3787.6499999999996,
-        "media": 3920.9,
-        "max": 4354.4
+        "mediana": 3842.9,
+        "media": 3961.9,
+        "max": 4948.6
       }
     },
     "agrupación+orden por agregado": {
@@ -315,9 +313,9 @@
         "tasa": 1.0
       },
       "ms_inferencia": {
-        "mediana": 3118.5,
-        "media": 3142.2,
-        "max": 3497.3
+        "mediana": 3197.1000000000004,
+        "media": 3229.9,
+        "max": 3860.4
       }
     },
     "año con el máximo": {
@@ -343,9 +341,9 @@
         "tasa": 1.0
       },
       "ms_inferencia": {
-        "mediana": 3103.2,
-        "media": 3190.4,
-        "max": 3697.3
+        "mediana": 2920.2,
+        "media": 3004.6,
+        "max": 3293.8
       }
     },
     "comparación numérica": {
@@ -371,9 +369,9 @@
         "tasa": 1.0
       },
       "ms_inferencia": {
-        "mediana": 2711.45,
-        "media": 2660.0,
-        "max": 2998.1
+        "mediana": 2467.55,
+        "media": 2463.7,
+        "max": 2739.8
       }
     },
     "conteo distinto": {
@@ -387,21 +385,21 @@
         "tasa": 1.0
       },
       "coincidencia_exacta": {
-        "aciertos": 6,
-        "tasa": 0.8571
+        "aciertos": 7,
+        "tasa": 1.0
       },
       "coincidencia_estructural": {
-        "aciertos": 6,
-        "tasa": 0.8571
+        "aciertos": 7,
+        "tasa": 1.0
       },
       "exactitud_ejecucion": {
-        "aciertos": 6,
-        "tasa": 0.8571
+        "aciertos": 7,
+        "tasa": 1.0
       },
       "ms_inferencia": {
-        "mediana": 2323.9,
-        "media": 2287.0,
-        "max": 2699.8
+        "mediana": 2113.7,
+        "media": 2080.7,
+        "max": 2288.4
       }
     },
     "conteo por grupo": {
@@ -427,9 +425,9 @@
         "tasa": 1.0
       },
       "ms_inferencia": {
-        "mediana": 2285.1,
-        "media": 2453.9,
-        "max": 3011.7
+        "mediana": 2297.9,
+        "media": 2367.8,
+        "max": 2737.5
       }
     },
     "conteo+año": {
@@ -455,9 +453,9 @@
         "tasa": 1.0
       },
       "ms_inferencia": {
-        "mediana": 2729.6,
-        "media": 2604.8,
-        "max": 3038.8
+        "mediana": 2637.6,
+        "media": 2596.7,
+        "max": 3109.2
       }
     },
     "conteo+filtro": {
@@ -471,21 +469,21 @@
         "tasa": 1.0
       },
       "coincidencia_exacta": {
-        "aciertos": 14,
-        "tasa": 0.875
+        "aciertos": 15,
+        "tasa": 0.9375
       },
       "coincidencia_estructural": {
         "aciertos": 16,
         "tasa": 1.0
       },
       "exactitud_ejecucion": {
-        "aciertos": 14,
-        "tasa": 0.875
+        "aciertos": 15,
+        "tasa": 0.9375
       },
       "ms_inferencia": {
-        "mediana": 2779.8500000000004,
-        "media": 2752.3,
-        "max": 3284.0
+        "mediana": 2892.3,
+        "media": 2831.0,
+        "max": 3556.3
       }
     },
     "evolución anual": {
@@ -511,9 +509,9 @@
         "tasa": 1.0
       },
       "ms_inferencia": {
-        "mediana": 3820.3,
-        "media": 3852.6,
-        "max": 4518.2
+        "mediana": 3702.7,
+        "media": 3922.5,
+        "max": 4575.6
       }
     },
     "filas+filtro": {
@@ -527,21 +525,21 @@
         "tasa": 1.0
       },
       "coincidencia_exacta": {
-        "aciertos": 13,
-        "tasa": 0.8125
+        "aciertos": 15,
+        "tasa": 0.9375
       },
       "coincidencia_estructural": {
-        "aciertos": 14,
-        "tasa": 0.875
+        "aciertos": 16,
+        "tasa": 1.0
       },
       "exactitud_ejecucion": {
-        "aciertos": 13,
-        "tasa": 0.8125
+        "aciertos": 15,
+        "tasa": 0.9375
       },
       "ms_inferencia": {
-        "mediana": 3348.75,
-        "media": 3466.4,
-        "max": 5016.2
+        "mediana": 3259.6000000000004,
+        "media": 3255.2,
+        "max": 3811.0
       }
     },
     "filas+orden+límite": {
@@ -551,8 +549,8 @@
         "tasa": 1.0
       },
       "valida_esquema": {
-        "aciertos": 7,
-        "tasa": 0.875
+        "aciertos": 8,
+        "tasa": 1.0
       },
       "coincidencia_exacta": {
         "aciertos": 7,
@@ -567,9 +565,9 @@
         "tasa": 0.875
       },
       "ms_inferencia": {
-        "mediana": 3252.85,
-        "media": 3162.0,
-        "max": 3588.6
+        "mediana": 2781.8,
+        "media": 2816.8,
+        "max": 2989.5
       }
     },
     "filtro in": {
@@ -583,21 +581,21 @@
         "tasa": 1.0
       },
       "coincidencia_exacta": {
-        "aciertos": 7,
-        "tasa": 0.875
+        "aciertos": 8,
+        "tasa": 1.0
       },
       "coincidencia_estructural": {
-        "aciertos": 7,
-        "tasa": 0.875
+        "aciertos": 8,
+        "tasa": 1.0
       },
       "exactitud_ejecucion": {
-        "aciertos": 7,
-        "tasa": 0.875
+        "aciertos": 8,
+        "tasa": 1.0
       },
       "ms_inferencia": {
-        "mediana": 2993.25,
-        "media": 3028.6,
-        "max": 3717.9
+        "mediana": 2899.3,
+        "media": 3033.6,
+        "max": 3780.1
       }
     },
     "lógica or/not": {
@@ -623,9 +621,9 @@
         "tasa": 0.875
       },
       "ms_inferencia": {
-        "mediana": 3677.6499999999996,
-        "media": 3782.9,
-        "max": 5368.7
+        "mediana": 3509.3,
+        "media": 3712.0,
+        "max": 5035.9
       }
     },
     "mínimo y máximo": {
@@ -651,9 +649,9 @@
         "tasa": 0.875
       },
       "ms_inferencia": {
-        "mediana": 3095.95,
-        "media": 3123.9,
-        "max": 3856.0
+        "mediana": 3210.0,
+        "media": 3131.4,
+        "max": 3782.6
       }
     },
     "negación": {
@@ -679,9 +677,9 @@
         "tasa": 1.0
       },
       "ms_inferencia": {
-        "mediana": 2716.8,
-        "media": 2777.8,
-        "max": 3639.8
+        "mediana": 2774.55,
+        "media": 2792.8,
+        "max": 3269.0
       }
     },
     "paginación": {
@@ -695,21 +693,21 @@
         "tasa": 1.0
       },
       "coincidencia_exacta": {
-        "aciertos": 2,
-        "tasa": 0.25
+        "aciertos": 8,
+        "tasa": 1.0
       },
       "coincidencia_estructural": {
-        "aciertos": 3,
-        "tasa": 0.375
+        "aciertos": 8,
+        "tasa": 1.0
       },
       "exactitud_ejecucion": {
-        "aciertos": 2,
-        "tasa": 0.25
+        "aciertos": 8,
+        "tasa": 1.0
       },
       "ms_inferencia": {
-        "mediana": 3547.05,
-        "media": 3686.8,
-        "max": 4327.1
+        "mediana": 3510.0,
+        "media": 3522.1,
+        "max": 4211.1
       }
     },
     "promedio por grupo": {
@@ -735,9 +733,9 @@
         "tasa": 1.0
       },
       "ms_inferencia": {
-        "mediana": 3435.0,
-        "media": 3494.5,
-        "max": 4107.0
+        "mediana": 3268.55,
+        "media": 3237.8,
+        "max": 3544.6
       }
     },
     "promedio+filtro": {
@@ -763,9 +761,9 @@
         "tasa": 1.0
       },
       "ms_inferencia": {
-        "mediana": 3319.2,
-        "media": 3286.3,
-        "max": 3938.8
+        "mediana": 2959.4,
+        "media": 2994.1,
+        "max": 3980.4
       }
     },
     "rango de años": {
@@ -791,9 +789,9 @@
         "tasa": 1.0
       },
       "ms_inferencia": {
-        "mediana": 3578.3,
-        "media": 3451.0,
-        "max": 4140.5
+        "mediana": 3441.5,
+        "media": 3301.6,
+        "max": 4086.8
       }
     },
     "rango de fechas": {
@@ -819,9 +817,9 @@
         "tasa": 1.0
       },
       "ms_inferencia": {
-        "mediana": 3285.8,
-        "media": 3285.8,
-        "max": 3550.1
+        "mediana": 3382.6000000000004,
+        "media": 3382.6,
+        "max": 3568.3
       }
     },
     "suma+filtro": {
@@ -847,9 +845,9 @@
         "tasa": 1.0
       },
       "ms_inferencia": {
-        "mediana": 3073.75,
-        "media": 3112.3,
-        "max": 3700.7
+        "mediana": 3036.0,
+        "media": 3055.0,
+        "max": 3749.7
       }
     },
     "suma+filtros": {
@@ -863,21 +861,21 @@
         "tasa": 1.0
       },
       "coincidencia_exacta": {
-        "aciertos": 4,
-        "tasa": 0.5
+        "aciertos": 3,
+        "tasa": 0.375
       },
       "coincidencia_estructural": {
-        "aciertos": 4,
-        "tasa": 0.5
+        "aciertos": 3,
+        "tasa": 0.375
       },
       "exactitud_ejecucion": {
         "aciertos": 8,
         "tasa": 1.0
       },
       "ms_inferencia": {
-        "mediana": 3590.9,
-        "media": 3790.6,
-        "max": 4644.8
+        "mediana": 3760.75,
+        "media": 3893.6,
+        "max": 5094.5
       }
     },
     "texto contiene": {
@@ -891,21 +889,21 @@
         "tasa": 1.0
       },
       "coincidencia_exacta": {
-        "aciertos": 4,
-        "tasa": 0.6667
-      },
-      "coincidencia_estructural": {
-        "aciertos": 4,
-        "tasa": 0.6667
-      },
-      "exactitud_ejecucion": {
         "aciertos": 5,
         "tasa": 0.8333
       },
+      "coincidencia_estructural": {
+        "aciertos": 5,
+        "tasa": 0.8333
+      },
+      "exactitud_ejecucion": {
+        "aciertos": 6,
+        "tasa": 1.0
+      },
       "ms_inferencia": {
-        "mediana": 2971.95,
-        "media": 2964.8,
-        "max": 3369.3
+        "mediana": 2775.1,
+        "media": 2782.6,
+        "max": 3408.5
       }
     },
     "texto empieza por": {
@@ -931,9 +929,9 @@
         "tasa": 1.0
       },
       "ms_inferencia": {
-        "mediana": 2971.55,
-        "media": 2947.3,
-        "max": 3266.4
+        "mediana": 2701.3999999999996,
+        "media": 2642.5,
+        "max": 3013.4
       }
     },
     "top-N de grupos": {
@@ -959,9 +957,9 @@
         "tasa": 1.0
       },
       "ms_inferencia": {
-        "mediana": 3420.8,
-        "media": 3508.6,
-        "max": 4340.7
+        "mediana": 3324.0,
+        "media": 3474.5,
+        "max": 4054.0
       }
     },
     "varias medidas": {
@@ -987,9 +985,9 @@
         "tasa": 0.875
       },
       "ms_inferencia": {
-        "mediana": 3445.55,
-        "media": 3446.2,
-        "max": 4114.6
+        "mediana": 3278.5,
+        "media": 3470.2,
+        "max": 4364.1
       }
     }
   }
