@@ -1,0 +1,17 @@
+{
+  "modelo": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+  "adaptador": "ajuste\\salidas\\qwen-qlora\\adaptador",
+  "particion": "reservado",
+  "pares_evaluados": 116,
+  "cuantizacion": "4bit",
+  "dispositivo": "cuda",
+  "max_nuevos": 256,
+  "decodificacion": "voraz",
+  "ejemplo_en_contexto": false,
+  "s_total": 245,
+  "transformers": "5.24.1",
+  "torch": "2.14.1+cu126",
+  "python": "3.12.10",
+  "fecha": "2026-12-01T06:35:45+00:00"
+}

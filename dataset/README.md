@@ -1,6 +1,6 @@
 # Conjunto de datos Texto→GraphQL (OE3)
 
-Pares de pregunta en español y consulta GraphQL sobre los 9 conjuntos de datos.gov.co que expone `capa-graphql`. Todas las consultas se validaron contra el esquema y se ejecutaron en el portal real. Versión del 01/11/2026.
+Pares de pregunta en español y consulta GraphQL sobre los 9 conjuntos de datos.gov.co que expone `capa-graphql`. Todas las consultas se validaron contra el esquema y se ejecutaron en el portal real. Versión del 29/11/2026, tras la revisión humana.
 
 ## Archivos
 
@@ -10,7 +10,8 @@ La carpeta contiene los siguientes archivos:
 |---|---|
 | `train.jsonl`, `val.jsonl`, `test.jsonl` | Particiones de 8 conjuntos (objetivo 70/15/15, resultado 68.0/15.3/16.6) |
 | `reservado.jsonl` | `ni93-8mm5` completo, como prueba secundaria con un esquema no visto |
-| `revision.csv` | Todas las preguntas, con columnas para la revisión humana |
+| `preguntas_verificadas.csv` | Las 1.361 preguntas tras la revisión humana (29/11/2026), con la consulta y la respuesta guardada. Es la fuente de las preguntas; la SoQL de esta tabla es anterior a la corrección de los enums fusionados y la válida es la de las particiones |
+| `ejecutar_revision.py` | Ejecuta las consultas de `preguntas_verificadas.csv` (en vivo o con las respuestas guardadas) para cotejarlas con la pregunta |
 | `lexico.py` | Vocabulario en español de cada conjunto, con nombres de filas, campos, medidas y forma de filtrar |
 | `construir.py` | Generación, validación y partición (ver "Reproducir") |
 | `trabajo/valores.json` | Valores reales consultados en el portal, como años, valores frecuentes y medias |
@@ -25,7 +26,7 @@ Cada línea de las particiones contiene:
  "pregunta": "Total de hogares beneficiados en Nariño.",
  "graphql": "{ subsidiosViviendaAggregate(where: {departamento: {eq: NARINO}}) { sum { hogares } } }",
  "soql": "SELECT sum(hogares) AS sum_hogares WHERE departamento = 'NARIÑO' LIMIT 100",
- "filas": 1, "origen": "plantilla", "revision": "pendiente"}
+ "filas": 1, "origen": "plantilla", "revision": "verificada"}
 ```
 
 ## Cifras
@@ -86,8 +87,9 @@ python3 construir.py explorar
 python3 construir.py generar
 python3 construir.py validar       # reanudable; con la caché de la capa no vuelve a consultar el portal
 python3 construir.py revalidar     # tras un cambio del traductor: revalida los pares cuya SoQL cambia
-python3 construir.py particionar   # ya aplica con_columnas a las preguntas de filas
-python3 construir.py columnas      # aplica con_columnas a las particiones y a revision.csv sin volver a particionar
+python3 construir.py particionar   # aplica con_columnas y, si existe preguntas_verificadas.csv, conserva sus preguntas
+python3 construir.py columnas      # aplica con_columnas a las particiones sin volver a particionar (salta las verificadas)
+python3 construir.py verificadas   # copia a las particiones las preguntas de preguntas_verificadas.csv
 ```
 
 ## Columnas en las consultas de filas (26/11/2026)
@@ -99,11 +101,20 @@ Las 219 consultas de filas devuelven unas columnas que elige la plantilla (campo
 
 Cambian 216 preguntas (130 *train*, 28 *val*, 33 *test* y 25 reservado). Las 3 tripletas originales de filas que ya nombraban las columnas se dejan igual. Los ids, las consultas, la SoQL y las particiones no cambian. En la revisión humana, la lista de columnas puede redactarse de forma más natural siempre que nombre las mismas columnas.
 
+## Revisión humana (29/11/2026)
+
+Los dos integrantes del equipo revisaron las 1.361 preguntas, cada uno la mitad, y corrigieron las que sonaban poco naturales sin tocar la consulta GraphQL. El resultado está en `preguntas_verificadas.csv`, y `python3 construir.py verificadas` lo copia a las particiones:
+
+- **Cambios:** 48 preguntas (33 *train*, 11 *val*, 3 *test* y 1 reservado). Casi todos añaden el artículo ("¿Cuánto suma la energía reactiva…?", "¿Cuánto suman los hogares beneficiados…?"), ajustan la conjunción ("sector e índice") o reformulan los "Top 5" y "¿Qué 5…?". Antes de aplicarlas se corrigieron tres erratas de la revisión (tildes y un signo sobrante) y se dejó igual la pregunta de `val-0003`.
+- **Comprobaciones:** `verificadas` falla si el id, la partición, el conjunto, la categoría o la consulta de una fila no coinciden con las particiones. Ejecutarla dos veces no cambia nada, y `particionar` regenera exactamente las mismas cuatro particiones, con las preguntas verificadas.
+- **Marca:** todos los pares tienen `"revision": "verificada"`. `columnas` ya no los modifica.
+- **Ejecución en vivo (29/11/2026):** las 1.361 consultas devuelven datos (ninguna vacía ni con error) y la SoQL coincide con la de las particiones. En 8 pares cambia el número de filas porque el portal se actualizó: 6 evoluciones anuales del IRCA de `nxt2-39c3`, que tienen un año más, y 2 agrupaciones de `h2yr-zfb2`. La evaluación usa la instantánea de la caché de la capa, no el portal vivo.
+
 ## Limitaciones y pendientes
 
 Quedan por considerar los siguientes aspectos:
 
-- **Revisión humana pendiente.** Las redacciones de las plantillas se escribieron con ayuda de un LLM (Claude), y algunas preguntas suenan poco naturales ("¿cuánto suma bovinos vacunados…?", "promedio de concentración promedio"). Antes de entrenar, cada integrante revisa `revision.csv` (unas 680 filas cada uno) y corrige la pregunta cuando haga falta, sin modificar la consulta GraphQL. Este uso de un LLM debe declararse en la memoria.
+- **Uso de un LLM.** Las redacciones de las plantillas se escribieron con ayuda de un LLM (Claude) y después se revisaron a mano (sección anterior). Este uso debe declararse en la memoria.
 - **Una redacción por consulta.** No hay paráfrasis múltiples de la misma consulta. Si hace falta más variedad lingüística, se pueden añadir paráfrasis de las preguntas de entrenamiento, dejando val y test intactos.
 - **Agrupación por enum fusionado.** Al agrupar o contar valores distintos sobre una columna `enum` con variantes fusionadas (por ejemplo `diaDeDemandaMaxima`), la capa devolvía una fila por variante original (`SABADO` tres veces) y contaba las variantes. `traductor.py` agrupa y cuenta ahora por una expresión `case(...)` que reduce cada grupo a su primera variante. `python3 construir.py revalidar` volvió a ejecutar los 129 pares válidos cuya SoQL cambiaba (todos siguen siendo válidos) y `particionar` regeneró las particiones. Los ids, las preguntas y las consultas GraphQL no cambian, mientras que dentro del conjunto final cambian la SoQL de 83 pares (56 *train*, 14 *val* y 13 *test*) y el número de filas de 38. Los otros 46 pares revalidados no forman parte de las particiones.
 - **`rtai-k9uh`.** No se generan preguntas de evolución anual del puntaje, porque los puntajes de 2021 y 2025 no son comparables.

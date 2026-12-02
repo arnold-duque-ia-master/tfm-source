@@ -1,0 +1,686 @@
+{
+  "modelo": "qwen-qlora",
+  "particion": "reservado",
+  "predicciones": "predicciones\\qwen-qlora\\reservado.jsonl",
+  "fecha": "2026-12-01T06:36:07+00:00",
+  "offline": false,
+  "solo_predichos": false,
+  "referencias_fallidas": 0,
+  "errores": {},
+  "total": {
+    "n": 116,
+    "valida_sintaxis": {
+      "aciertos": 116,
+      "tasa": 1.0
+    },
+    "valida_esquema": {
+      "aciertos": 116,
+      "tasa": 1.0
+    },
+    "coincidencia_exacta": {
+      "aciertos": 91,
+      "tasa": 0.7845
+    },
+    "coincidencia_estructural": {
+      "aciertos": 95,
+      "tasa": 0.819
+    },
+    "exactitud_ejecucion": {
+      "aciertos": 92,
+      "tasa": 0.7931
+    },
+    "ms_inferencia": {
+      "mediana": 1983.6,
+      "media": 2108.2,
+      "max": 4496.3
+    }
+  },
+  "por_conjunto": {
+    "ni93-8mm5": {
+      "n": 116,
+      "valida_sintaxis": {
+        "aciertos": 116,
+        "tasa": 1.0
+      },
+      "valida_esquema": {
+        "aciertos": 116,
+        "tasa": 1.0
+      },
+      "coincidencia_exacta": {
+        "aciertos": 91,
+        "tasa": 0.7845
+      },
+      "coincidencia_estructural": {
+        "aciertos": 95,
+        "tasa": 0.819
+      },
+      "exactitud_ejecucion": {
+        "aciertos": 92,
+        "tasa": 0.7931
+      },
+      "ms_inferencia": {
+        "mediana": 1983.6,
+        "media": 2108.2,
+        "max": 4496.3
+      }
+    }
+  },
+  "por_categoria": {
+    "año con el máximo": {
+      "n": 1,
+      "valida_sintaxis": {
+        "aciertos": 1,
+        "tasa": 1.0
+      },
+      "valida_esquema": {
+        "aciertos": 1,
+        "tasa": 1.0
+      },
+      "coincidencia_exacta": {
+        "aciertos": 1,
+        "tasa": 1.0
+      },
+      "coincidencia_estructural": {
+        "aciertos": 1,
+        "tasa": 1.0
+      },
+      "exactitud_ejecucion": {
+        "aciertos": 1,
+        "tasa": 1.0
+      },
+      "ms_inferencia": {
+        "mediana": 2050.6,
+        "media": 2050.6,
+        "max": 2050.6
+      }
+    },
+    "comparación numérica": {
+      "n": 8,
+      "valida_sintaxis": {
+        "aciertos": 8,
+        "tasa": 1.0
+      },
+      "valida_esquema": {
+        "aciertos": 8,
+        "tasa": 1.0
+      },
+      "coincidencia_exacta": {
+        "aciertos": 8,
+        "tasa": 1.0
+      },
+      "coincidencia_estructural": {
+        "aciertos": 8,
+        "tasa": 1.0
+      },
+      "exactitud_ejecucion": {
+        "aciertos": 8,
+        "tasa": 1.0
+      },
+      "ms_inferencia": {
+        "mediana": 1552.55,
+        "media": 1576.4,
+        "max": 1697.0
+      }
+    },
+    "conteo": {
+      "n": 1,
+      "valida_sintaxis": {
+        "aciertos": 1,
+        "tasa": 1.0
+      },
+      "valida_esquema": {
+        "aciertos": 1,
+        "tasa": 1.0
+      },
+      "coincidencia_exacta": {
+        "aciertos": 1,
+        "tasa": 1.0
+      },
+      "coincidencia_estructural": {
+        "aciertos": 1,
+        "tasa": 1.0
+      },
+      "exactitud_ejecucion": {
+        "aciertos": 1,
+        "tasa": 1.0
+      },
+      "ms_inferencia": {
+        "mediana": 1337.4,
+        "media": 1337.4,
+        "max": 1337.4
+      }
+    },
+    "conteo distinto": {
+      "n": 2,
+      "valida_sintaxis": {
+        "aciertos": 2,
+        "tasa": 1.0
+      },
+      "valida_esquema": {
+        "aciertos": 2,
+        "tasa": 1.0
+      },
+      "coincidencia_exacta": {
+        "aciertos": 2,
+        "tasa": 1.0
+      },
+      "coincidencia_estructural": {
+        "aciertos": 2,
+        "tasa": 1.0
+      },
+      "exactitud_ejecucion": {
+        "aciertos": 2,
+        "tasa": 1.0
+      },
+      "ms_inferencia": {
+        "mediana": 1061.8,
+        "media": 1061.8,
+        "max": 1072.1
+      }
+    },
+    "conteo por grupo": {
+      "n": 2,
+      "valida_sintaxis": {
+        "aciertos": 2,
+        "tasa": 1.0
+      },
+      "valida_esquema": {
+        "aciertos": 2,
+        "tasa": 1.0
+      },
+      "coincidencia_exacta": {
+        "aciertos": 2,
+        "tasa": 1.0
+      },
+      "coincidencia_estructural": {
+        "aciertos": 2,
+        "tasa": 1.0
+      },
+      "exactitud_ejecucion": {
+        "aciertos": 2,
+        "tasa": 1.0
+      },
+      "ms_inferencia": {
+        "mediana": 1471.0,
+        "media": 1471.0,
+        "max": 1543.0
+      }
+    },
+    "conteo+año": {
+      "n": 6,
+      "valida_sintaxis": {
+        "aciertos": 6,
+        "tasa": 1.0
+      },
+      "valida_esquema": {
+        "aciertos": 6,
+        "tasa": 1.0
+      },
+      "coincidencia_exacta": {
+        "aciertos": 6,
+        "tasa": 1.0
+      },
+      "coincidencia_estructural": {
+        "aciertos": 6,
+        "tasa": 1.0
+      },
+      "exactitud_ejecucion": {
+        "aciertos": 6,
+        "tasa": 1.0
+      },
+      "ms_inferencia": {
+        "mediana": 1770.6999999999998,
+        "media": 1816.5,
+        "max": 2037.4
+      }
+    },
+    "conteo+filtro": {
+      "n": 13,
+      "valida_sintaxis": {
+        "aciertos": 13,
+        "tasa": 1.0
+      },
+      "valida_esquema": {
+        "aciertos": 13,
+        "tasa": 1.0
+      },
+      "coincidencia_exacta": {
+        "aciertos": 6,
+        "tasa": 0.4615
+      },
+      "coincidencia_estructural": {
+        "aciertos": 6,
+        "tasa": 0.4615
+      },
+      "exactitud_ejecucion": {
+        "aciertos": 6,
+        "tasa": 0.4615
+      },
+      "ms_inferencia": {
+        "mediana": 2175.8,
+        "media": 2155.5,
+        "max": 3253.3
+      }
+    },
+    "evolución anual": {
+      "n": 6,
+      "valida_sintaxis": {
+        "aciertos": 6,
+        "tasa": 1.0
+      },
+      "valida_esquema": {
+        "aciertos": 6,
+        "tasa": 1.0
+      },
+      "coincidencia_exacta": {
+        "aciertos": 6,
+        "tasa": 1.0
+      },
+      "coincidencia_estructural": {
+        "aciertos": 6,
+        "tasa": 1.0
+      },
+      "exactitud_ejecucion": {
+        "aciertos": 6,
+        "tasa": 1.0
+      },
+      "ms_inferencia": {
+        "mediana": 2441.7,
+        "media": 2357.7,
+        "max": 2668.2
+      }
+    },
+    "filas+filtro": {
+      "n": 10,
+      "valida_sintaxis": {
+        "aciertos": 10,
+        "tasa": 1.0
+      },
+      "valida_esquema": {
+        "aciertos": 10,
+        "tasa": 1.0
+      },
+      "coincidencia_exacta": {
+        "aciertos": 6,
+        "tasa": 0.6
+      },
+      "coincidencia_estructural": {
+        "aciertos": 6,
+        "tasa": 0.6
+      },
+      "exactitud_ejecucion": {
+        "aciertos": 6,
+        "tasa": 0.6
+      },
+      "ms_inferencia": {
+        "mediana": 2208.25,
+        "media": 2227.5,
+        "max": 3059.1
+      }
+    },
+    "filas+orden+límite": {
+      "n": 6,
+      "valida_sintaxis": {
+        "aciertos": 6,
+        "tasa": 1.0
+      },
+      "valida_esquema": {
+        "aciertos": 6,
+        "tasa": 1.0
+      },
+      "coincidencia_exacta": {
+        "aciertos": 6,
+        "tasa": 1.0
+      },
+      "coincidencia_estructural": {
+        "aciertos": 6,
+        "tasa": 1.0
+      },
+      "exactitud_ejecucion": {
+        "aciertos": 6,
+        "tasa": 1.0
+      },
+      "ms_inferencia": {
+        "mediana": 1606.85,
+        "media": 1621.5,
+        "max": 1752.5
+      }
+    },
+    "filtro in": {
+      "n": 6,
+      "valida_sintaxis": {
+        "aciertos": 6,
+        "tasa": 1.0
+      },
+      "valida_esquema": {
+        "aciertos": 6,
+        "tasa": 1.0
+      },
+      "coincidencia_exacta": {
+        "aciertos": 2,
+        "tasa": 0.3333
+      },
+      "coincidencia_estructural": {
+        "aciertos": 2,
+        "tasa": 0.3333
+      },
+      "exactitud_ejecucion": {
+        "aciertos": 3,
+        "tasa": 0.5
+      },
+      "ms_inferencia": {
+        "mediana": 3900.3500000000004,
+        "media": 3293.5,
+        "max": 4496.3
+      }
+    },
+    "lógica or/not": {
+      "n": 5,
+      "valida_sintaxis": {
+        "aciertos": 5,
+        "tasa": 1.0
+      },
+      "valida_esquema": {
+        "aciertos": 5,
+        "tasa": 1.0
+      },
+      "coincidencia_exacta": {
+        "aciertos": 2,
+        "tasa": 0.4
+      },
+      "coincidencia_estructural": {
+        "aciertos": 5,
+        "tasa": 1.0
+      },
+      "exactitud_ejecucion": {
+        "aciertos": 2,
+        "tasa": 0.4
+      },
+      "ms_inferencia": {
+        "mediana": 2688.1,
+        "media": 2850.5,
+        "max": 3987.3
+      }
+    },
+    "mínimo y máximo": {
+      "n": 6,
+      "valida_sintaxis": {
+        "aciertos": 6,
+        "tasa": 1.0
+      },
+      "valida_esquema": {
+        "aciertos": 6,
+        "tasa": 1.0
+      },
+      "coincidencia_exacta": {
+        "aciertos": 5,
+        "tasa": 0.8333
+      },
+      "coincidencia_estructural": {
+        "aciertos": 5,
+        "tasa": 0.8333
+      },
+      "exactitud_ejecucion": {
+        "aciertos": 5,
+        "tasa": 0.8333
+      },
+      "ms_inferencia": {
+        "mediana": 1802.5,
+        "media": 1958.6,
+        "max": 3123.5
+      }
+    },
+    "mínimo y máximo de fecha": {
+      "n": 1,
+      "valida_sintaxis": {
+        "aciertos": 1,
+        "tasa": 1.0
+      },
+      "valida_esquema": {
+        "aciertos": 1,
+        "tasa": 1.0
+      },
+      "coincidencia_exacta": {
+        "aciertos": 1,
+        "tasa": 1.0
+      },
+      "coincidencia_estructural": {
+        "aciertos": 1,
+        "tasa": 1.0
+      },
+      "exactitud_ejecucion": {
+        "aciertos": 1,
+        "tasa": 1.0
+      },
+      "ms_inferencia": {
+        "mediana": 1462.1,
+        "media": 1462.1,
+        "max": 1462.1
+      }
+    },
+    "negación": {
+      "n": 5,
+      "valida_sintaxis": {
+        "aciertos": 5,
+        "tasa": 1.0
+      },
+      "valida_esquema": {
+        "aciertos": 5,
+        "tasa": 1.0
+      },
+      "coincidencia_exacta": {
+        "aciertos": 5,
+        "tasa": 1.0
+      },
+      "coincidencia_estructural": {
+        "aciertos": 5,
+        "tasa": 1.0
+      },
+      "exactitud_ejecucion": {
+        "aciertos": 5,
+        "tasa": 1.0
+      },
+      "ms_inferencia": {
+        "mediana": 1585.0,
+        "media": 1535.0,
+        "max": 1672.5
+      }
+    },
+    "paginación": {
+      "n": 3,
+      "valida_sintaxis": {
+        "aciertos": 3,
+        "tasa": 1.0
+      },
+      "valida_esquema": {
+        "aciertos": 3,
+        "tasa": 1.0
+      },
+      "coincidencia_exacta": {
+        "aciertos": 1,
+        "tasa": 0.3333
+      },
+      "coincidencia_estructural": {
+        "aciertos": 1,
+        "tasa": 0.3333
+      },
+      "exactitud_ejecucion": {
+        "aciertos": 1,
+        "tasa": 0.3333
+      },
+      "ms_inferencia": {
+        "mediana": 3457.8,
+        "media": 3028.0,
+        "max": 3537.5
+      }
+    },
+    "promedio por grupo": {
+      "n": 2,
+      "valida_sintaxis": {
+        "aciertos": 2,
+        "tasa": 1.0
+      },
+      "valida_esquema": {
+        "aciertos": 2,
+        "tasa": 1.0
+      },
+      "coincidencia_exacta": {
+        "aciertos": 2,
+        "tasa": 1.0
+      },
+      "coincidencia_estructural": {
+        "aciertos": 2,
+        "tasa": 1.0
+      },
+      "exactitud_ejecucion": {
+        "aciertos": 2,
+        "tasa": 1.0
+      },
+      "ms_inferencia": {
+        "mediana": 1910.9,
+        "media": 1910.9,
+        "max": 2093.0
+      }
+    },
+    "promedio+filtro": {
+      "n": 10,
+      "valida_sintaxis": {
+        "aciertos": 10,
+        "tasa": 1.0
+      },
+      "valida_esquema": {
+        "aciertos": 10,
+        "tasa": 1.0
+      },
+      "coincidencia_exacta": {
+        "aciertos": 6,
+        "tasa": 0.6
+      },
+      "coincidencia_estructural": {
+        "aciertos": 7,
+        "tasa": 0.7
+      },
+      "exactitud_ejecucion": {
+        "aciertos": 6,
+        "tasa": 0.6
+      },
+      "ms_inferencia": {
+        "mediana": 2202.5,
+        "media": 2200.8,
+        "max": 2966.9
+      }
+    },
+    "rango de años": {
+      "n": 6,
+      "valida_sintaxis": {
+        "aciertos": 6,
+        "tasa": 1.0
+      },
+      "valida_esquema": {
+        "aciertos": 6,
+        "tasa": 1.0
+      },
+      "coincidencia_exacta": {
+        "aciertos": 6,
+        "tasa": 1.0
+      },
+      "coincidencia_estructural": {
+        "aciertos": 6,
+        "tasa": 1.0
+      },
+      "exactitud_ejecucion": {
+        "aciertos": 6,
+        "tasa": 1.0
+      },
+      "ms_inferencia": {
+        "mediana": 2092.8,
+        "media": 2113.9,
+        "max": 2255.9
+      }
+    },
+    "rango de fechas": {
+      "n": 6,
+      "valida_sintaxis": {
+        "aciertos": 6,
+        "tasa": 1.0
+      },
+      "valida_esquema": {
+        "aciertos": 6,
+        "tasa": 1.0
+      },
+      "coincidencia_exacta": {
+        "aciertos": 6,
+        "tasa": 1.0
+      },
+      "coincidencia_estructural": {
+        "aciertos": 6,
+        "tasa": 1.0
+      },
+      "exactitud_ejecucion": {
+        "aciertos": 6,
+        "tasa": 1.0
+      },
+      "ms_inferencia": {
+        "mediana": 2464.95,
+        "media": 2547.6,
+        "max": 2879.9
+      }
+    },
+    "texto contiene": {
+      "n": 8,
+      "valida_sintaxis": {
+        "aciertos": 8,
+        "tasa": 1.0
+      },
+      "valida_esquema": {
+        "aciertos": 8,
+        "tasa": 1.0
+      },
+      "coincidencia_exacta": {
+        "aciertos": 8,
+        "tasa": 1.0
+      },
+      "coincidencia_estructural": {
+        "aciertos": 8,
+        "tasa": 1.0
+      },
+      "exactitud_ejecucion": {
+        "aciertos": 8,
+        "tasa": 1.0
+      },
+      "ms_inferencia": {
+        "mediana": 1950.3000000000002,
+        "media": 1953.6,
+        "max": 2404.1
+      }
+    },
+    "texto empieza por": {
+      "n": 3,
+      "valida_sintaxis": {
+        "aciertos": 3,
+        "tasa": 1.0
+      },
+      "valida_esquema": {
+        "aciertos": 3,
+        "tasa": 1.0
+      },
+      "coincidencia_exacta": {
+        "aciertos": 3,
+        "tasa": 1.0
+      },
+      "coincidencia_estructural": {
+        "aciertos": 3,
+        "tasa": 1.0
+      },
+      "exactitud_ejecucion": {
+        "aciertos": 3,
+        "tasa": 1.0
+      },
+      "ms_inferencia": {
+        "mediana": 1740.6,
+        "media": 1669.4,
+        "max": 1828.9
+      }
+    }
+  }
+}
