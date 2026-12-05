@@ -1,4 +1,4 @@
-# Prompt 1: léxico en españols
+# Prompt 1: léxico en español
 
 ```text
 Actúa como asistente de programación en este repositorio. Crea dataset/lexico.py con un
