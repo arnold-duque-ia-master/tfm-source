@@ -17,6 +17,7 @@ capa-graphql/cache/
 
 # Registro de consultas en ejecución (se exporta aparte cuando se mida la latencia)
 capa-graphql/logs/
+asistente/logs/
 
 # Sistema operativo y editores
 .DS_Store

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asistente Texto-a-GraphQL · datos.gov.co</title>
+  <link rel="stylesheet" href="/estatico/estilos.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Asistente Texto-a-GraphQL</h1>
+      <p class="sub">Preguntas en español sobre 9 conjuntos de datos.gov.co, traducidas a GraphQL por un modelo de lenguaje y ejecutadas a través de la capa GraphQL.</p>
+    </div>
+    <div id="estado" class="estado">Conectando…</div>
+  </header>
+
+  <main>
+    <form id="form">
+      <div class="fila">
+        <label>Conjunto de datos
+          <select id="conjunto" required></select>
+        </label>
+        <label>Modelo
+          <select id="modelo" required></select>
+        </label>
+      </div>
+      <p id="descripcion" class="descripcion"></p>
+      <label>Pregunta
+        <textarea id="pregunta" rows="2" maxlength="500" required
+                  placeholder="Por ejemplo, ¿cuántos hogares se beneficiaron en Nariño?"></textarea>
+      </label>
+      <div id="ejemplos" class="ejemplos"></div>
+      <div class="acciones">
+        <button id="enviar" type="submit">Preguntar</button>
+        <span class="ayuda">Ctrl + Enter para enviar. Cambiar de modelo obliga a cargarlo, lo que tarda entre 20 s y 1 min.</span>
+      </div>
+    </form>
+
+    <section id="resultados"></section>
+  </main>
+
+  <footer>
+    TFM UNIR · Máster Universitario en Inteligencia Artificial · Comparativa de Qwen2.5-Coder y CodeLlama ajustados con QLoRA frente a Granite-8B-Code-Instruct.
+  </footer>
+
+  <script src="/estatico/app.js"></script>
+</body>
+</html>

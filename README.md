@@ -6,7 +6,7 @@ El asistente traduce preguntas en español a consultas GraphQL sobre 9 conjuntos
 
 ## Estructura del repositorio
 
-El código se organiza en seis carpetas, una por cada etapa del trabajo, y cada una tiene su propio README con los comandos detallados.
+El código se organiza en siete carpetas, una por cada etapa del trabajo más la interfaz del asistente, y cada una tiene su propio README con los comandos detallados.
 
 | Carpeta | Contenido | Documentación |
 |---|---|---|
@@ -16,6 +16,7 @@ El código se organiza en seis carpetas, una por cada etapa del trabajo, y cada 
 | [`ajuste/`](ajuste/) | Ajuste QLoRA común de Qwen2.5-Coder-7B-Instruct y CodeLlama-7B-Instruct y predicciones de los modelos ajustados | [`README.md`](ajuste/README.md) |
 | [`evaluacion/`](evaluacion/) | Instrucción en español, línea base con Granite-8B-Code-Instruct, métricas técnicas, análisis de errores y prueba de McNemar | [`README.md`](evaluacion/README.md) |
 | [`medicion-latencia/`](medicion-latencia/) | Medición reproducible de la latencia de la capa con y sin caché | [`README.md`](medicion-latencia/README.md) |
+| [`asistente/`](asistente/) | Interfaz web y línea de comandos que ejecutan el flujo completo (pregunta → modelo → GraphQL → capa → respuesta) con cualquiera de los tres modelos o comparándolos | [`README.md`](asistente/README.md) |
 
 ## Flujo de trabajo
 
@@ -27,6 +28,7 @@ Las carpetas se usan en el orden siguiente, ya que cada etapa consume la salida 
 4. `ajuste/` entrena un adaptador QLoRA por modelo con `train.jsonl`, selecciona la época con menor pérdida en `val.jsonl` y escribe las predicciones de `test.jsonl` y `reservado.jsonl`.
 5. `evaluacion/` calcula las métricas técnicas de cada archivo de predicciones, compara los modelos con McNemar y clasifica los errores.
 6. `medicion-latencia/` mide de forma independiente el tiempo de respuesta de la capa con y sin caché.
+7. `asistente/` integra todo lo anterior en una interfaz web, en la que el usuario escribe una pregunta, elige el conjunto y el modelo y obtiene la consulta generada, los datos y una frase en español.
 
 ## Requisitos previos
 
@@ -61,6 +63,15 @@ Al abrir `http://127.0.0.1:8000/graphql` en el navegador aparece GraphiQL, desde
 ```
 
 Las credenciales se leen de `spike-soda3/.env` o de las variables de entorno `SOCRATA_KEY_ID` y `SOCRATA_KEY_SECRET`, y el archivo `.env` está excluido de Git, por lo que no se versiona en ningún momento.
+
+## Asistente
+
+La interfaz del asistente se inicia con los comandos siguientes y se abre en `http://127.0.0.1:8001`. Necesita además las dependencias de inferencia y, para Qwen y CodeLlama, los adaptadores QLoRA, como se explica en [`asistente/README.md`](asistente/README.md).
+
+```bash
+pip install -r asistente/requirements.txt
+cd asistente && python3 app.py                # o python3 app.py --offline para usar solo la caché
+```
 
 ## Pruebas
 

@@ -1,0 +1,12 @@
+# Asistente Texto-a-GraphQL (interfaz web y línea de comandos)
+# Capa GraphQL (graphql-core, starlette, uvicorn, httpx…)
+-r ../capa-graphql/requirements.txt
+# Inferencia de los tres modelos. En Windows, instalar antes torch desde el índice de CUDA (ver ../ajuste/README.md)
+torch>=2.1
+transformers>=4.45
+peft>=0.12
+accelerate>=0.33
+huggingface_hub>=0.23
+packaging
+sentencepiece          # tokenizador de CodeLlama
+bitsandbytes>=0.43; sys_platform == "linux" or sys_platform == "win32"   # 4 bits, solo con CUDA
