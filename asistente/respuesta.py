@@ -120,7 +120,7 @@ def dimensiones_de(fila: dict) -> list[str]:
 def describir_medida(ds: str, agg: str, campo: str | None, v) -> str:
     """Una medida en palabras, por ejemplo 'el promedio de hogares beneficiados es 3,5'."""
     if agg == "count":
-        return f"{numero(v)} {plural(ds)}"
+        return f"1 {LEXICO.get(ds, {}).get('sg', 'registro')}" if v == 1 else f"{numero(v)} {plural(ds)}"
     if agg == "countDistinct":
         return f"{numero(v)} {plural(ds, campo)} distintos"
     return f"{NOMBRE_AGREGADO[agg]} de {etiqueta(ds, campo)} es {numero(v)}"
@@ -144,9 +144,35 @@ def frase_agrupada(ds: str, filas: list[dict], dims: list[str]) -> str:
     """Agregado agrupado por una o varias dimensiones (por ejemplo, total por departamento).
 
     `filas` llegan en el orden de la consulta (si tenía `orderBy`, la primera es la mayor o la menor).
-    `dims` son los campos de agrupación, y `medidas_de(fila)` da las medidas de cada fila."""
-    # TODO(human)
-    raise NotImplementedError
+    `dims` son los campos de agrupación, y `medidas_de(fila)` da las medidas de cada fila.
+
+    No dice "el mayor" ni "el menor", porque la función no sabe si la consulta estaba ordenada. Nombra
+    los primeros grupos en el orden recibido y remite a la tabla para el resto."""
+    n = len(filas)
+    grupos = plural(ds, dims[0]) if len(dims) == 1 else "grupos"
+    partes = [] if n == 1 else [f"La consulta devuelve {numero(n)} {grupos}."]
+    for fila in filas[:MAX_GRUPOS]:
+        partes.append(f"Para {_grupo(fila, dims)}, {_medidas(ds, fila)}.")
+    if n > MAX_GRUPOS:
+        partes.append(f"Los {numero(n - MAX_GRUPOS)} restantes están en la tabla.")
+    return " ".join(partes)
+
+
+MAX_GRUPOS = 3
+
+
+def _grupo(fila: dict, dims: list[str]) -> str:
+    """Valor del grupo: 'Valle Del Cauca', o 'Valle Del Cauca (2024)' con dos dimensiones."""
+    # Los enteros de una dimensión son años o códigos, que no llevan punto de millares (2024, no 2.024).
+    vals = [str(v) if isinstance(v, int) and not isinstance(v, bool) else valor(v)
+            for v in (fila.get(d) for d in dims)]
+    return vals[0] + (f" ({', '.join(vals[1:])})" if len(vals) > 1 else "")
+
+
+def _medidas(ds: str, fila: dict) -> str:
+    """Medidas de una fila en minúscula y sin punto final, reutilizando la frase del agregado sin agrupar."""
+    texto = frase_agregada(ds, {k: v for k, v in fila.items() if k == "count" or isinstance(v, dict)})
+    return texto[0].lower() + texto[1:-1]
 
 
 def frase(ds: str, raiz: str, filas: list[dict]) -> str:
